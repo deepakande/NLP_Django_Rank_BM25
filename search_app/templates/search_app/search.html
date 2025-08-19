@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>BM25 Search</title>
+</head>
+<body>
+    <h1>Search Page</h1>
+
+    <!-- Search form -->
+    <form method="get" action="">
+        <input type="text" name="q" placeholder="Enter your search..." value="{{ query }}">
+        <button type="submit">Search</button>
+    </form>
+
+    <hr>
+
+    {% if query %}
+        <h2>Results for "{{ query }}"</h2>
+        {% if results %}
+            <ul>
+            {% for doc in results %}
+                <li>
+                    <pre>{{ doc|truncatechars:300 }}</pre>
+                </li>
+            {% endfor %}
+            </ul>
+        {% else %}
+            <p>No results found.</p>
+        {% endif %}
+    {% endif %}
+</body>
+</html>
