@@ -1,0 +1,16 @@
+version: '3'
+
+services:
+  web:
+    build: .
+    container_name: nlp_django_rank_bm25
+    image: nlp_django_rank_bm25
+    ports:
+      - "8000:8000"
+    volumes:
+      - .:/app
+    environment:
+      - PYTHONDONTWRITEBYTECODE=1
+      - PYTHONUNBUFFERED=1
+      - NLTK_DATA=/root/nltk_data
+    command: python manage.py runserver 0.0.0.0:8000
